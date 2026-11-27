@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virology Quiz – Chapter 13 (100 MCQs)</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#1d2433;--muted:#5b667a;--line:#e0e5f0;--a:#4f46e5;--ab:#eceafd;--g:#16a34a;--gb:#e6f7ec;--r:#dc2626;--rb:#fde8e8;--y:#ca8a04;--yb:#fdf6dc;--t:#0f9d8a;--o:#e8590c;--shadow:0 2px 12px rgba(30,40,80,.09)}
+:root[data-theme="dark"]{--bg:#10141f;--panel:#1a2030;--text:#e7ebf5;--muted:#9aa5bd;--line:#2b3550;--a:#818cf8;--ab:#23265a;--g:#4ade80;--gb:#10301c;--r:#f87171;--rb:#3a1717;--y:#facc15;--yb:#352c0a;--t:#2dd4bf;--o:#fb923c;--shadow:0 2px 12px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5,#0f9d8a 55%,#e8590c);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+.wrap{max-width:840px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;background:var(--a);color:#fff;box-shadow:var(--shadow)}
+.btn.sec{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.btn.g{background:var(--g);color:#fff}
+.btn.o{background:var(--o);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;background:var(--bg);user-select:none}
+.chip input{accent-color:var(--a)}
+.chip.c4{border-left:6px solid var(--t)} .chip.c5{border-left:6px solid var(--o)}
+.chip.on{background:var(--ab);border-color:var(--a)}
+.chip small{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.hide{display:none!important}
+/* quiz */
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--a));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.92rem;color:var(--muted);margin:10px 0 6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff}
+.tag.c4{background:var(--t)} .tag.c5{background:var(--o)}
+.q{font-size:1.15rem;font-weight:600;margin:12px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;color:var(--text);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--a);background:var(--ab)}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.opt.sel{border-color:var(--a);background:var(--ab)}
+.opt.sel b{background:var(--a);color:#fff}
+.opt.ok{border-color:var(--g);background:var(--gb)}
+.opt.ok b{background:var(--g);color:#fff}
+.opt.bad{border-color:var(--r);background:var(--rb)}
+.opt.bad b{background:var(--r);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--g);background:var(--gb)}
+.fb.bad{border-color:var(--r);background:var(--rb)}
+.fb strong{display:block;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.85rem}
+.grid button.cur{outline:3px solid var(--a)}
+.grid button.ans{background:var(--ab);border-color:var(--a)}
+.grid button.ok{background:var(--gb);border-color:var(--g)}
+.grid button.bad{background:var(--rb);border-color:var(--r)}
+/* result */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--c,var(--g)) calc(var(--p)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:260px}
+.stats div{text-align:center;border-radius:12px;padding:10px}
+.stats .s1{background:var(--gb);color:var(--g)} .stats .s2{background:var(--rb);color:var(--r)} .stats .s3{background:var(--yb);color:var(--y)}
+.stats b{display:block;font-size:1.6rem}
+.lb{margin:10px 0}
+.lb .h{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:3px}
+.lb .bar{height:12px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.rv.bad{border-left:6px solid var(--r)} .rv.ok{border-left:6px solid var(--g)} .rv.un{border-left:6px solid var(--y)}
+.rv p{margin:4px 0}
+.yours{color:var(--r);font-weight:600} .right{color:var(--g);font-weight:600}
+.tag.c13{background:var(--a)}.chip.c13{border-left:6px solid var(--a)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦠 Virology Quiz</h1>
+  <p>Chapter 13 · Viruses, Viroids &amp; Prions · 100 multiple-choice questions · exam-style</p>
+</header>
+
+<div class="wrap">
+  <div class="top" style="justify-content:space-between"><a class="small" href="index.html" style="text-decoration:none;color:inherit">← Study guide</a><button class="small" id="theme">🌓 Dark / Light</button></div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <div class="card">
+      <h2>1) Choose the lessons</h2>
+      <div class="row">
+        <button class="small" id="selAll">Select all</button>
+        <button class="small" id="selC4">13.1 – 13.4</button>
+        <button class="small" id="selC5">13.5 – 13.8</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p id="avail" style="color:var(--muted);margin:6px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>2) Choose the mode</h2>
+      <div class="row">
+        <label><input type="radio" name="mode" value="study" checked> <b>Study mode</b> – see right/wrong and the explanation after each question</label>
+      </div>
+      <div class="row">
+        <label><input type="radio" name="mode" value="exam"> <b>Exam mode</b> – no feedback until the end, then full review</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+        <label>Number of questions:
+          <select id="count"><option value="0">All selected</option><option value="25">25</option><option value="50">50</option></select>
+        </label>
+      </div>
+    </div>
+    <button class="btn" id="start" style="width:100%;font-size:1.1rem">▶ Start quiz</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hide">
+    <div class="card">
+      <div class="meta"><span id="qnum"></span><span id="qtag"></span><span id="live"></span></div>
+      <div class="bar"><i id="pb"></i></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div id="fb"></div>
+      <div class="nav">
+        <button class="btn sec" id="prev">← Previous</button>
+        <button class="btn" id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <details><summary style="cursor:pointer;font-weight:600">🧭 Question navigator</summary><div class="grid" id="grid"></div></details>
+      <div class="row" style="margin-top:12px"><button class="btn o" id="finish">Finish &amp; see result</button><button class="small" id="quit">Quit to menu</button></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hide"></div>
+</div>
+
+<script>
+var D=[];
+function Q(l,q,c,a,b,d,e){D.push({l:l,q:q,o:[c,a,b,d],e:e});}
+
+/* ---------- 13.1 Foundations of Virology ---------- */
+Q("13.1","Which scientist filtered the crushed leaves of a tobacco mosaic–diseased plant and found that the clear sap, not the leaf material, carried the infectious agent?","Dimitri Ivanowsky","Frederick Twort","Walter Reed","Ernest Goodpasture","Ivanowsky suspected a 'filterable virus' (virus = 'a poison') because he could not see any microorganisms.");
+Q("13.1","Martinus Beijerinck repeated Ivanowsky's work and showed that the disease agent was:","Inactivated by boiling, so he called it a contagious living fluid","Not affected by boiling","Retained on the filter","Visible with a light microscope","Beijerinck demonstrated inactivation by boiling and concluded the agent was a contagious, living fluid.");
+Q("13.1","Which disease was linked by Walter Reed's group in Cuba to a filterable virus, associating viruses with human disease?","Yellow fever","Foot-and-mouth disease","Tobacco mosaic disease","Rabies","Reed's group provided evidence for yellow fever; this report linked viruses with human disease.");
+Q("13.1","The 1898 suspicion that foot-and-mouth disease was caused by a filterable virus showed that viruses could be transmitted among:","Animals as well as plants","Plants only","Bacteria only","Humans only","Before this, the filterable agent had been described only in plants (tobacco mosaic disease).");
+Q("13.1","Who discovered viruses that infect bacterial cells in 1915?","Frederick Twort","Walter Reed","Dimitri Ivanowsky","Alice Woodruff","Twort, an English bacteriologist, discovered them; two years later d'Herelle identified them and gave them their name.");
+Q("13.1","Who named bacteria-infecting viruses 'bacteriophages' because they destroy bacterial cells?","Félix d'Herelle","Martinus Beijerinck","Walter Reed","Ernest Goodpasture","d'Herelle, a French-Canadian scientist, used phage = 'eat'.");
+Q("13.1","The crystallization of tobacco mosaic virus in 1935 suggested that viruses might be:","Nonliving agents of disease","Living bacteria","Eukaryotic parasites","Larger than most bacteria","Before 1935 viruses were assumed to be living microorganisms below the resolving power of light microscopes.");
+Q("13.1","Further work with TMV showed that the virus is composed exclusively of:","Nucleic acid and protein","Lipid and carbohydrate","DNA and lipid","Protein and carbohydrate","This is the first clue to the two basic virus components: a nucleic acid genome and a protein coat.");
+Q("13.1","Woodruff and Goodpasture showed that some viruses can be cultivated in:","Fertilized chicken eggs","Nutrient agar plates","Nutrient broth","Mixed bacterial colonies","The egg shell is a natural culture dish with nutrient medium; viruses multiply in the chick embryo tissues.");
+Q("13.1","The word 'virus' originally means:","A poison","A crown","A small particle","A living fluid","Ivanowsky suspected a filterable virus (virus = 'a poison'). Do not confuse it with 'corona' = crown or 'pico' = small.");
+
+/* ---------- 13.2 What Are Viruses? ---------- */
+Q("13.2","Why must viruses infect and take over a host cell in order to replicate?","They lack the machinery to generate energy and synthesize large molecules","They contain both DNA and RNA","They have no protein","They are larger than the cells","Viruses are obligate intracellular particles with no energy-generating or large-molecule-synthesizing machinery.");
+Q("13.2","Which of the following do viruses NOT have?","Organelles, cytoplasm and a nucleus or nucleoid","A nucleic acid genome","A protein coat","A capsid","Viruses consist only of a nucleic acid genome and a surrounding coat of protein.");
+Q("13.2","The genome of a virus contains:","Either DNA or RNA, but not both","Both DNA and RNA","Only double-stranded DNA","Only protein","The nucleic acid may be single-stranded or double-stranded, linear or circular.");
+Q("13.2","In influenza viruses the genome exists as:","Separate, nonidentical segments","One circular DNA molecule","One long double-stranded DNA","A set of identical segments","This is the example the text gives for a genome that is not a single molecule.");
+Q("13.2","The individual protein subunits that make up a capsid are called:","Capsomeres","Spikes","Virions","Nucleocapsids","The organization of the capsomeres yields the viral symmetry.");
+Q("13.2","A capsid together with its enclosed genome is called a:","Nucleocapsid","Virion","Capsomere","Envelope","A virion is the complete infectious particle outside a host cell.");
+Q("13.2","Viruses made only of a nucleocapsid are called:","Naked viruses","Enveloped viruses","Temperate viruses","Proviruses","Enveloped viruses have an additional flexible membrane.");
+Q("13.2","The envelope of an enveloped virus is:","Made of lipids and protein and acquired from the host cell during replication","Made only of carbohydrate","Identical in all virus types","Part of the viral genome","It is similar to the host cell membrane but unique to each type of virus; destroying it may remove infectivity.");
+Q("13.2","A completely assembled, infectious virus outside its host cell is a:","Virion","Prophage","Provirus","Viroid","Prophage and provirus describe viral genomes integrated into a host chromosome.");
+Q("13.2","Rabies virus and tobacco mosaic virus have what kind of nucleocapsid symmetry?","Helical","Icosahedral","Complex","No symmetry","Helical symmetry means the nucleocapsid has the shape of a helix.");
+Q("13.2","An icosahedron has:","20 triangular faces and 12 corners","12 faces and 20 corners","8 faces and 6 corners","6 faces and 8 corners","Herpes simplex virus and polioviruses have icosahedral symmetry (icos = twenty).");
+Q("13.2","Which viruses have complex symmetry?","A few viruses combining helical and icosahedral features, such as some bacteriophages","All animal viruses","Only plant viruses","Only enveloped viruses","The smallpox virus is also described with rod-like filaments embedded in its membranous envelope.");
+Q("13.2","Which virus has the BROADEST host range among those listed in the text?","Rabies virus","Smallpox virus","Poliovirus","A specific bacteriophage","Rabies infects humans and most warm-blooded animals; smallpox infects only humans, polio humans and primates, a phage only specific bacterial species.");
+Q("13.2","HIV primarily infects which cells in humans?","T helper cells (a group of white blood cells)","Heart cells","Liver cells","Skin cells","Its envelope spikes bind receptor molecules on these cells; it does not infect cells of the heart or liver.");
+Q("13.2","Tissue tropism means that:","Even within its host range, a virus infects only certain cell types or tissues","A virus infects all tissues equally","A virus is shaped like a tissue","A virus lacks a capsid","Rabies virus, for example, is best at infecting the nervous system and brain.");
+Q("13.2","A virus usually cannot infect a host cell that lacks the appropriate:","Receptor for the viral spike protein","Nucleus","Mitochondria","Ribosomes","If the cell lacks the receptor or the virus lacks the complementary protein, the virus usually cannot bind to or infect the cell.");
+
+/* ---------- 13.3 Classification ---------- */
+Q("13.3","Coronaviruses were named for their:","Crown-like capsid","Place of discovery","Discoverer","Disease","corona = 'crown'.");
+Q("13.3","Ebola virus and Marburg virus were named after:","Where they were originally isolated","The researchers who studied them","The disease they cause","Their shape","The measles virus and poxviruses are named after the disease; Epstein-Barr after researchers.");
+Q("13.3","Picornaviruses are named because they are:","Very small viruses with an RNA genome","Large DNA viruses","Crown-shaped viruses","Found in Africa","pico = 'small'; rna = ribonucleic acid.");
+Q("13.3","Which tissue group includes influenza, respiratory syncytial disease, rhinovirus infection and SARS?","Pneumotropic","Dermotropic","Viscerotropic","Neurotropic","Pneumotropic viruses replicate in the respiratory system.");
+Q("13.3","Chickenpox, warts, measles, mumps, smallpox and rubella are examples of which group?","Dermotropic","Pneumotropic","Viscerotropic","Neurotropic","Dermotropic viruses affect skin and subcutaneous tissues.");
+Q("13.3","Yellow fever, dengue fever, hepatitis A, hepatitis B and AIDS belong to which group?","Viscerotropic","Pneumotropic","Dermotropic","Neurotropic","Viscerotropic viruses affect blood, lymphatic and gastrointestinal organs.");
+Q("13.3","Rabies, polio and West Nile fever (encephalitis) are examples of which group?","Neurotropic","Dermotropic","Pneumotropic","Viscerotropic","Neurotropic viruses affect the central nervous system.");
+Q("13.3","Virus family names end in ___ and genus names end in ___.","-viridae; -virus","-virus; -viridae","-viroid; -phage","-virales; -viridae","Examples: Herpesviridae (family) and Herpesvirus (genus).");
+Q("13.3","In 2005 the International Committee on Taxonomy of Viruses recognized three orders comprising:","More than 80 families","About 8 families","Exactly 3 genera","More than 800 families","Viruses are also categorized into hundreds of genera.");
+Q("13.3","Which DNA viruses replicate their DNA through an RNA intermediate using reverse transcriptase?","Hepadnaviruses","Adenoviruses","Poxviruses","Herpesviruses","Most DNA viruses replicate by direct DNA-to-DNA copying, usually in the host nucleus.");
+Q("13.3","Picornaviruses and coronaviruses are called positive-strand RNA viruses because their genome:","Is in the form of messenger RNA","Is complementary to mRNA","Is double-stranded DNA","Is made of protein","Negative-strand viruses (orthomyxoviruses, paramyxoviruses) have RNA complementary to mRNA.");
+Q("13.3","Retroviruses are replicated by which pathway?","RNA → DNA → RNA","DNA → DNA","RNA → RNA directly","DNA → RNA → protein only","Each virion contains two copies of + strand RNA and carries reverse transcriptase.");
+
+/* ---------- 13.4 Viral Replication and Its Control ---------- */
+Q("13.4","A phage genome lacks the genes for many key enzymes, such as those used in:","Nucleic acid synthesis","Capsid protein synthesis","Structural components","Tail production","The phage depends substantially on the host cell; it has genes for structural components and a few enzymes.");
+Q("13.4","What is the correct order of the five steps of phage replication?","Attachment, penetration, biosynthesis, maturation, release","Penetration, attachment, maturation, biosynthesis, release","Attachment, biosynthesis, penetration, release, maturation","Biosynthesis, attachment, penetration, release, maturation","The phage cycle is a five-step process.");
+Q("13.4","Attachment of a virulent phage depends on:","Tail fibers matching a complementary receptor on the bacterial cell wall","Spikes fusing with the plasma membrane","Endocytosis","Lysozyme","Animal viruses have no tail fibers and use spikes.");
+Q("13.4","During penetration the phage tail releases which enzyme to dissolve part of the bacterial cell wall?","Lysozyme","Reverse transcriptase","Neuraminidase","Protease","The phage then injects its DNA into the cytoplasm.");
+Q("13.4","During biosynthesis of a virulent phage:","Phage genes code for disruption of the host chromosome, and the phage DNA uses bacterial nucleotides and enzymes","The phage DNA integrates into the host chromosome","Mature virions leave the cell","Tail fibers bind receptors","Integration into the chromosome belongs to the lysogenic cycle.");
+Q("13.4","The assembly of viral parts into complete virus particles is the ___ stage.","Maturation","Penetration","Attachment","Uncoating","Enzymes encoded by viral genes guide the assembly.");
+Q("13.4","The release stage of phage replication is also called the lysis stage because:","The host cell ruptures","The phage DNA is integrated","The cell wall is formed","The capsid dissolves","Virions exit their bacterial shell.");
+Q("13.4","T-even phages are called virulent because they:","Lyse the host cell during a lytic cycle","Integrate into the bacterial chromosome","Lack nucleic acid","Infect only eukaryotes","Temperate phages such as lambda phage use the lysogenic cycle.");
+Q("13.4","Lambda (λ) phage in a lysogenic cycle:","Integrates its DNA into the bacterial chromosome as a prophage without immediately causing lysis","Always lyses the cell at once","Has no DNA","Infects human cells","Bacteriophages that follow this cycle are called temperate phages.");
+Q("13.4","A prophage is:","Phage DNA integrated into the bacterial chromosome","A phage protein coat","A mature virion outside a cell","A phage tail fiber","The analogous state in animal viruses is the provirus.");
+Q("13.4","Which structures usually act as attachment sites of animal viruses?","Spikes on the capsid or envelope","Tail fibers","Flagella","Pili","Spikes determine the host range of the virus (adenovirus capsid spikes; HIV envelope spikes).");
+Q("13.4","Why do different people differ in susceptibility to a particular virus?","Receptor sites for the virus vary from person to person","Capsids change shape","Viruses choose randomly","Envelopes are different in each person","The text states that the sites vary from person to person.");
+Q("13.4","Phages inject their DNA into the host cell, whereas animal viruses are usually taken into the cell as:","Intact nucleocapsids","Free genomes only","Capsomeres","Envelopes only","Penetration is different in animal viruses.");
+Q("13.4","How does HIV enter its host cell?","Its envelope fuses with the plasma membrane and releases the nucleocapsid into the cytoplasm","By endocytosis into a vacuole","By injecting DNA through a tail","By pili","Adenoviruses and influenza virus enter by endocytosis.");
+Q("13.4","Uncoating is the process in which:","The capsid is separated from the genome","The envelope is made","The genome is integrated","Virions are released","Uncoating follows both fusion and endocytosis entry.");
+Q("13.4","Which statement about DNA virus replication is correct for most DNA viruses?","DNA genomes are made in the nucleus and capsid proteins in the cytoplasm","Everything occurs in the cytoplasm","Everything occurs in the nucleus","The genome is first converted to protein","Poxviruses replicate entirely in the cytoplasm, which is the exception.");
+Q("13.4","Which DNA viruses replicate entirely in the host cell cytoplasm?","Poxviruses","Adenoviruses","Herpesviruses","Hepadnaviruses","Adenoviruses and herpesviruses follow the nucleus/cytoplasm division of labor.");
+Q("13.4","A positive-strand RNA virus can:","Act immediately as mRNA to supply the codes for protein synthesis","Not be translated","Only integrate into DNA","Only be copied by DNA polymerase","Negative-strand RNA viruses first make a complementary strand using an RNA polymerase.");
+Q("13.4","Negative-strand RNA viruses such as orthomyxoviruses use their RNA as a template to make:","A complementary strand of RNA that is then used as mRNA","DNA by reverse transcriptase","Protein directly","A prophage","The enzyme RNA polymerase is usually present in the virion.");
+Q("13.4","Reverse transcriptase uses viral RNA as a template to synthesize:","Single-stranded DNA","Protein","Lipid","Capsomeres","It reverses the central dogma, which gave the names reverse transcriptase and retrovirus.");
+Q("13.4","A provirus is:","A viral genome integrated into a host cell chromosome","A free virion","A viral spike","A phage tail","Some herpesviruses and retroviruses (after RNA→DNA) can form proviruses.");
+Q("13.4","Latency of a provirus is maintained because the viral genome encodes:","A repressor protein preventing activation of replication genes","A protease","A neuraminidase","An interferon","The provirus is propagated every time the host chromosome is reproduced.");
+Q("13.4","Antibiotics do not work against viruses because viruses:","Lack the structures and metabolic machinery that antibiotics target","Are too large","Are always enveloped","Have no genome","Antiviral drugs target specific phases of the viral replication cycle.");
+Q("13.4","Pleconaril acts by:","Integrating into the picornavirus capsid and preventing uncoating","Blocking neuraminidase","Inhibiting HIV protease","Inserting into DNA as a base analog","Amantadine and rimantadine work against influenza A, preventing escape from the endocytotic vacuole.");
+Q("13.4","Enfuvirtide blocks HIV penetration by:","Blocking fusion of the HIV envelope with the host plasma membrane","Blocking uncoating of picornaviruses","Binding reverse transcriptase","Blocking neuraminidase","It acts at the entry stage.");
+Q("13.4","Azidothymidine (AZT) belongs to which type of antiviral drug?","Base analogs that insert into the replicating DNA strand and block replication","Neuraminidase inhibitors","Protease inhibitors","Uncoating blockers","Most antivirals of this kind target DNA polymerase of herpesviruses or reverse transcriptase of HIV and hepatitis B virus.");
+Q("13.4","Protease inhibitors act on HIV by blocking:","The enzyme that trims viral proteins to working size for capsid construction","Reverse transcription","Attachment","Neuraminidase","They interfere with maturation.");
+Q("13.4","Zanamivir (Relenza) and oseltamivir (Tamiflu) block:","Neuraminidase, preventing release of new influenza virions","HIV protease","DNA polymerase","Penetration of HIV","Neuraminidase is a spike enzyme that helps type A influenza viruses spread to other cells.");
+Q("13.4","IFN-alpha and IFN-beta are produced in response to:","Viral infection of almost any type, DNA or RNA","Only DNA viruses","Only bacterial infections","Only cancer","IFN-gamma mobilizes natural killer cells that attack tumor cells.");
+Q("13.4","Interferon synthesis in an infected cell is induced by high concentrations of:","Double-strand RNA","Lysozyme","Peptidoglycan","Teichoic acid","The released IFN binds receptors on adjacent cells.");
+Q("13.4","A cell in an antiviral state inhibits viral replication by:","Inhibiting protein synthesis","Destroying the nucleus","Making antibiotics","Mutating the virus","Antiviral proteins are produced after IFN binds receptors on neighboring cells.");
+Q("13.4","Interferon used in humans must be:","Human interferon, because mouse, chicken or dog IFNs are ineffective","Mouse interferon","Chicken interferon","Any animal interferon","IFN is species-specific.");
+Q("13.4","In 1986 the US FDA approved IFN-alpha for:","A form of leukemia","Genital warts","Chronic hepatitis B","Herpes zoster","Genital warts were approved in 1988 and chronic hepatitis B in 1992.");
+
+/* ---------- 13.5 Cultivation and Detection ---------- */
+Q("13.5","Koplik spots on the lateral mouth surfaces accompany which disease?","Measles","Mumps","Rubella","Chickenpox","They are bright red patches with white pimple-like centers.");
+Q("13.5","A cytopathic effect (CPE) is:","A noticeable deterioration or structural change of host cells caused by viral replication","A viral spike","A cultivation medium","A type of capsid","Characteristic CPEs help identify viral infections by cytology.");
+Q("13.5","Paramyxoviruses cause host cells to fuse into multinucleate giant cells called:","Syncytia","Plaques","Monolayers","Negri bodies","Syncytia are a cell-fusion cytopathic effect.");
+Q("13.5","Negri bodies, found in the brain tissue of a rabid animal, are:","Cytoplasmic nucleoprotein inclusions","Nuclear granules","Plaques","Capsomeres","They are an example of cell inclusions.");
+Q("13.5","Rivers' postulates modify Koch's postulates so that:","Filtrates free of cultivatable organisms must produce the disease or specific antibodies","Pure cultures must grow on agar","Cells must be stained","Viruses must be seen in every cell","This extends the idea of Koch's postulates to viruses.");
+Q("13.5","The most common method of cultivating and detecting viruses today uses:","Cell cultures","Embryonated chicken eggs","Nutrient agar","Thioglycollate broth","Fertilized eggs were a common method once used.");
+Q("13.5","In a primary cell culture, the cells adhere to the dish and form a single layer called a:","Monolayer","Lawn of bacteria","Syncytium","Plaque","A cell line is a single cell type isolated enzymatically from a primary culture.");
+Q("13.5","A plaque is:","A clear zone within a lawn of bacterial cells or a monolayer of animal cells","A cloudy spot","A type of capsid","A culture medium","Plaques show where viruses destroyed cells.");
+
+/* ---------- 13.6 Tumors and Viruses ---------- */
+Q("13.6","Cancer begins with:","The uncontrolled reproduction (mitosis) of a single cell","A virus capsid","A bacterial toxin","Loss of the cell wall","The cell escapes controlling factors and multiplies faster than normal cells.");
+Q("13.6","A benign tumor is:","Surrounded by a capsule of connective tissue and usually not life threatening","Always spreading to other tissues","Caused only by viruses","Made of normal cells that stop dividing","A malignant tumor breaks out of its capsule and metastasizes.");
+Q("13.6","Metastasis is:","The spread of tumor cells to other tissues of the body","The formation of a capsule","The destruction of a cell by interferon","Integration of DNA","The tumor is then malignant and the person has cancer.");
+Q("13.6","The word 'cancer' means:","Crab","Poison","Crown","Tumor","It refers to the radiating spread of cells resembling a crab.");
+Q("13.6","The WHO estimates that carcinogens are associated with what share of human cancers?","60 to 90 percent","1 to 5 percent","20 percent only","100 percent","Viruses are responsible for up to 20 percent of human tumors.");
+Q("13.6","Which are physical carcinogens?","Ultraviolet light and X rays","Asbestos and nickel","Hydrocarbons in cigarette smoke","Pesticides","Asbestos, nickel, certain pesticides and dyes are chemical carcinogens.");
+Q("13.6","Epstein-Barr virus is linked to:","Burkitt lymphoma, a tumor of the jaw","Cervical cancer","Leukemia","Skin warts","Human papilloma virus subtypes correlate with cervical cancer.");
+Q("13.6","Human papilloma virus (HPV) subtypes have a strong correlation with:","Cervical cancer, the second most common cancer in women under 35","Burkitt lymphoma","Leukemia","Lung cancer","HPV belongs to the family Papovaviridae.");
+Q("13.6","Proto-oncogenes are:","Normal genes that regulate growth and mitosis","Viral genes only","Bacterial toxins","Antiviral drugs","They can be converted to oncogenes by radiation, chemical carcinogens, chromosomal breakage and rearrangement, or viruses.");
+Q("13.6","A v-oncogene is:","A proto-oncogene captured in the viral genome and then under viral control in a new host cell","A viral capsid protein","A host repressor","A bacterial plasmid","It arises when a provirus integrates next to a proto-oncogene and the neighboring host gene is copied with the viral DNA.");
+
+/* ---------- 13.7 Emerging Viruses ---------- */
+Q("13.7","Most emerging viruses are:","Not really new, but new to a population or with an expanded host range","Entirely newly created","Always bacteriophages","Viroids","Hantavirus and West Nile virus are new only to certain populations or geographic areas.");
+Q("13.7","Which pair of forces gives rise to new viruses according to the text?","Genetic recombination and mutation","Fusion and endocytosis","Lysis and lysogeny","Culture and plaque formation","Influenza is the example given for recombination.");
+Q("13.7","HIV most likely evolved from:","A monkey (simian) immunodeficiency virus","A cattle virus","A duck virus","A rodent virus","Smallpox and measles evolved from cattle viruses; flu probably from ducks and pigs.");
+Q("13.7","Machupo and Junin viruses (Arenaviridae) jumped to humans from:","Rodents","Monkeys","Cattle","Ducks","This happened as a result of increased agricultural practices.");
+Q("13.7","Which hypothesis says viruses are degenerate life-forms derived from intracellular parasites?","Regressive evolution hypothesis","Cellular origins hypothesis","Independent entities hypothesis","Oncogene hypothesis","They kept only the genes essential for a parasitic way of life.");
+Q("13.7","Which hypothesis says viruses coevolved with cellular organisms from self-replicating molecules of the prebiotic Earth?","Independent entities hypothesis","Regressive evolution hypothesis","Cellular origins hypothesis","Endosymbiosis hypothesis","The cellular origins hypothesis says viruses derive from subcellular components that escaped from cells.");
+
+/* ---------- 13.8 Virus-Like Agents ---------- */
+Q("13.8","Viroids are:","Infectious fragments of single-stranded RNA","Infectious proteins","Naked DNA","Envelope fragments","Theodore Diener coined the name (virus-like) while studying potato spindle tuber disease.");
+Q("13.8","The potato spindle tuber viroid RNA chain has how many nucleotides?","359","35","3,590","90","The viroid RNA encodes no proteins and its replication cycle is not understood.");
+Q("13.8","Prions appear to lack:","Nucleic acid","Protein","Shape","A host","Prusiner named the proteinaceous infectious particle a prion.");
+Q("13.8","Transmissible spongiform encephalopathies (TSEs) cause:","Sponge-like holes in brain tissue","Skin warts","Leukemia","Respiratory disease","Examples are mad cow disease, scrapie, wasting disease of elk and deer, and Creutzfeldt-Jakob disease.");
+Q("13.8","In the domino model of prion disease:","Abnormal PrPsc binds normal PrPc and makes it change shape","PrPc kills PrPsc","DNA is copied","RNA is made","The PrPsc proteins form insoluble aggregates where groups of nerve cells have died.");
+
+/* ================= APP ================= */
+var NAMES={"13.1":"Foundations of Virology","13.2":"What Are Viruses?","13.3":"Classification of Viruses","13.4":"Replication & Control","13.5":"Cultivation & Detection","13.6":"Tumors & Viruses","13.7":"Emerging Viruses & Origins","13.8":"Virus-Like Agents (Viroids & Prions)"};
+var LES=Object.keys(NAMES);
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var S={list:[],i:0,mode:"study",t0:0};
+
+/* theme */
+(function(){try{var t=localStorage.getItem("mq-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+$("theme").onclick=function(){var r=document.documentElement;var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("mq-theme",n);}catch(e){}};
+
+/* menu chips */
+function buildChips(){
+  var h="";
+  LES.forEach(function(l){
+    var n=D.filter(function(q){return q.l===l}).length;
+    h+='<label class="chip c13 on"><input type="checkbox" value="'+l+'" checked> <span><b>'+l+'</b> '+NAMES[l]+' <small>('+n+')</small></span></label>';
+  });
+  $("chips").innerHTML=h;
+  [].forEach.call($("chips").querySelectorAll("input"),function(c){c.onchange=function(){c.parentNode.classList.toggle("on",c.checked);avail();};});
+  avail();
+}
+function selected(){return [].filter.call($("chips").querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value});}
+function avail(){var s=selected();var n=D.filter(function(q){return s.indexOf(q.l)>=0}).length;$("avail").textContent=n+" questions available in your selection (bank total: "+D.length+")";$("start").disabled=n===0;}
+function setSel(f){[].forEach.call($("chips").querySelectorAll("input"),function(c){c.checked=f(c.value);c.parentNode.classList.toggle("on",c.checked);});avail();}
+$("selAll").onclick=function(){setSel(function(){return true})};
+$("selC4").onclick=function(){setSel(function(v){return parseInt(v.split(".")[1],10)<=4})};
+$("selC5").onclick=function(){setSel(function(v){return parseInt(v.split(".")[1],10)>=5})};
+
+function prepare(src){
+  return src.map(function(q,ix){
+    var o=q.o.map(function(t,k){return {t:t,ok:k===0}});
+    return {l:q.l,q:q.q,e:q.e,o:shuffle(o),pick:null};
+  });
+}
+function begin(items){
+  S.mode=document.querySelector('input[name="mode"]:checked').value;
+  var list=items.slice();
+  if($("shuf").checked)shuffle(list);
+  var cnt=parseInt($("count").value,10);
+  if(cnt>0&&cnt<list.length)list=list.slice(0,cnt);
+  S.list=prepare(list);S.i=0;S.t0=Date.now();
+  $("menu").classList.add("hide");$("result").classList.add("hide");$("quiz").classList.remove("hide");
+  render();window.scrollTo(0,0);
+}
+$("start").onclick=function(){var s=selected();begin(D.filter(function(q){return s.indexOf(q.l)>=0}));};
+
+/* render question */
+var LET=["A","B","C","D"];
+function render(){
+  var it=S.list[S.i],n=S.list.length;
+  $("qnum").textContent="Question "+(S.i+1)+" / "+n;
+  $("qtag").innerHTML='<span class="tag c13">'+it.l+' · '+NAMES[it.l]+'</span>';
+  $("pb").style.width=((S.i+1)/n*100)+"%";
+  $("qtext").innerHTML=it.q;
+  var h="";
+  it.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><b>'+LET[k]+'</b><span>'+o.t+'</span></button>';});
+  $("opts").innerHTML=h;
+  $("fb").innerHTML="";
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b){b.onclick=function(){choose(parseInt(b.getAttribute("data-k"),10));};});
+  paint();
+  $("prev").disabled=S.i===0;
+  var last=S.i===n-1;
+  $("next").textContent=last?"Finish ✔":"Next →";
+  $("next").disabled=(S.mode==="study"&&it.pick===null);
+  buildGrid();live();
+}
+function paint(){
+  var it=S.list[S.i];
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b,k){
+    b.classList.remove("sel","ok","bad");b.disabled=false;
+    if(it.pick===null)return;
+    if(S.mode==="study"){
+      b.disabled=true;
+      if(it.o[k].ok)b.classList.add("ok");
+      else if(k===it.pick)b.classList.add("bad");
+    }else if(k===it.pick)b.classList.add("sel");
+  });
+  if(S.mode==="study"&&it.pick!==null){
+    var good=it.o[it.pick].ok;
+    var right=LET[it.o.findIndex(function(o){return o.ok})];
+    $("fb").innerHTML='<div class="fb '+(good?"":"bad")+'"><strong>'+(good?"✅ Correct!":"❌ Wrong – the correct answer is "+right)+'</strong>'+it.e+'</div>';
+  }else $("fb").innerHTML="";
+}
+function choose(k){
+  var it=S.list[S.i];
+  if(S.mode==="study"&&it.pick!==null)return;
+  it.pick=k;paint();
+  $("next").disabled=false;
+  buildGrid();live();
+}
+function live(){
+  if(S.mode!=="study"){var a=S.list.filter(function(x){return x.pick!==null}).length;$("live").textContent="Answered: "+a+" / "+S.list.length;return;}
+  var d=S.list.filter(function(x){return x.pick!==null});
+  var c=d.filter(function(x){return x.o[x.pick].ok}).length;
+  $("live").textContent="Score so far: "+c+" / "+d.length;
+}
+function buildGrid(){
+  var h="";
+  S.list.forEach(function(it,k){
+    var c="";
+    if(it.pick!==null)c=S.mode==="study"?(it.o[it.pick].ok?"ok":"bad"):"ans";
+    if(k===S.i)c+=" cur";
+    h+='<button class="'+c+'" data-i="'+k+'">'+(k+1)+'</button>';
+  });
+  $("grid").innerHTML=h;
+  [].forEach.call($("grid").querySelectorAll("button"),function(b){b.onclick=function(){S.i=parseInt(b.getAttribute("data-i"),10);render();};});
+}
+$("prev").onclick=function(){if(S.i>0){S.i--;render();}};
+$("next").onclick=function(){
+  if(S.i<S.list.length-1){S.i++;render();window.scrollTo(0,0);}
+  else finish();
+};
+$("finish").onclick=function(){finish();};
+$("quit").onclick=function(){if(confirm("Quit and return to the menu? Your progress will be lost.")){showMenu();}};
+function showMenu(){$("quiz").classList.add("hide");$("result").classList.add("hide");$("menu").classList.remove("hide");window.scrollTo(0,0);}
+
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide"))return;
+  var k={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];
+  if(k!==undefined){choose(k);return;}
+  if((e.key==="Enter"||e.key==="ArrowRight")&&!$("next").disabled){$("next").click();}
+  if(e.key==="ArrowLeft"&&!$("prev").disabled){$("prev").click();}
+});
+
+/* results */
+function finish(){
+  var un=S.list.filter(function(x){return x.pick===null}).length;
+  if(un>0&&!confirm("You have "+un+" unanswered question(s). Finish anyway? They will count as wrong.")){return;}
+  var n=S.list.length;
+  var right=S.list.filter(function(x){return x.pick!==null&&x.o[x.pick].ok}).length;
+  var wrong=S.list.filter(function(x){return x.pick!==null&&!x.o[x.pick].ok}).length;
+  var pct=Math.round(right/n*100);
+  var secs=Math.round((Date.now()-S.t0)/1000);
+  var tm=Math.floor(secs/60)+" min "+(secs%60)+" s";
+  var col=pct>=75?"var(--g)":(pct>=60?"var(--y)":"var(--r)");
+  var msg=pct>=90?"🏆 Excellent! You are ready for a hard exam.":pct>=75?"👏 Very good – review the missed questions and you're set.":pct>=60?"👍 Good, but revise the lessons with the lowest scores below.":"📚 Keep studying – go back to the study guide and retry the weak lessons.";
+  var per={};
+  S.list.forEach(function(x){var p=per[x.l]||(per[x.l]={t:0,r:0});p.t++;if(x.pick!==null&&x.o[x.pick].ok)p.r++;});
+  var h='<div class="card"><h2 style="text-align:center">📊 Your result</h2><div class="score"><div class="ring" style="--p:'+pct+';--c:'+col+'"><div><b>'+pct+'%</b><span>'+right+' / '+n+'</span></div></div>'
+   +'<div><div class="stats"><div class="s1"><b>'+right+'</b>Correct</div><div class="s2"><b>'+wrong+'</b>Wrong</div><div class="s3"><b>'+un+'</b>Skipped</div></div><p style="text-align:center;color:var(--muted);margin:10px 0 0">Time: '+tm+'</p></div></div>'
+   +'<p style="text-align:center;font-weight:600;font-size:1.1rem">'+msg+'</p></div>';
+  h+='<div class="card"><h2>Score by lesson</h2>';
+  LES.forEach(function(l){var p=per[l];if(!p)return;var pc=Math.round(p.r/p.t*100);var c=pc>=75?"var(--g)":pc>=60?"var(--y)":"var(--r)";
+    h+='<div class="lb"><div class="h"><span><b>'+l+'</b> '+NAMES[l]+'</span><span>'+p.r+'/'+p.t+' ('+pc+'%)</span></div><div class="bar"><i style="width:'+pc+'%;background:'+c+'"></i></div></div>';});
+  h+='</div><div class="card"><div class="row">'
+   +'<button class="btn g" id="rWrong"'+((wrong+un)===0?" disabled":"")+'>🔁 Retry wrong / skipped only</button>'
+   +'<button class="btn" id="rAgain">🔄 Restart same set</button>'
+   +'<button class="btn sec" id="rMenu">🏠 Back to menu</button></div></div>';
+  h+='<div class="card"><h2>✅ Check your answers</h2><div class="row"><button class="small" id="fAll">Show all</button><button class="small" id="fBad">Show wrong / skipped only</button></div><div id="review"></div></div>';
+  $("result").innerHTML=h;
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  function review(onlyBad){
+    var r="";
+    S.list.forEach(function(x,k){
+      var ok=x.pick!==null&&x.o[x.pick].ok;
+      if(onlyBad&&ok)return;
+      var cls=ok?"ok":(x.pick===null?"un":"bad");
+      var right=x.o.filter(function(o){return o.ok})[0].t;
+      r+='<div class="rv '+cls+'"><p><b>Q'+(k+1)+'.</b> <span class="tag c13">'+x.l+'</span> '+x.q+'</p>';
+      if(x.pick===null)r+='<p class="yours">⚠ Not answered</p>';
+      else if(!ok)r+='<p class="yours">Your answer: '+x.o[x.pick].t+'</p>';
+      r+='<p class="right">✔ Correct answer: '+right+'</p><p style="color:var(--muted)">'+x.e+'</p></div>';
+    });
+    $("review").innerHTML=r||'<p>🎉 Nothing to show – all answers were correct!</p>';
+  }
+  review(false);
+  $("fAll").onclick=function(){review(false)};
+  $("fBad").onclick=function(){review(true)};
+  $("rMenu").onclick=showMenu;
+  $("rAgain").onclick=function(){
+    S.list.forEach(function(x){x.pick=null;shuffle(x.o);});
+    if($("shuf").checked)shuffle(S.list);
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  $("rWrong").onclick=function(){
+    var bad=S.list.filter(function(x){return x.pick===null||!x.o[x.pick].ok});
+    S.list=bad.map(function(x){return {l:x.l,q:x.q,e:x.e,o:shuffle(x.o.map(function(o){return {t:o.t,ok:o.ok}})),pick:null};});
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  window.scrollTo(0,0);
+}
+
+buildChips();
+
+</script>
+</body>
+</html>
